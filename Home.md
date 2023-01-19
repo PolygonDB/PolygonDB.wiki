@@ -18,6 +18,139 @@ If you are downloading via zip, extract the files onto a folder.
 Use the command ``go build``, this would compile the code into a .exe (or file appropriate to your CPU architecture / OS)
 
 4. Adjust Settings.json and Database Folder. And you are ready to go.
+
+
 ### Onto Pterodactyl Server - *Easier*
 1. Install / Copy the Json Pterodactyl Egg 
 * [https://github.com/JewishLewish/PolygonDB/tree/main/pteroeggs](https://github.com/JewishLewish/PolygonDB/tree/main/pteroeggs)
+
+2. Import the Pterodactyl Egg
+
+3. You are done! The Ptero egg has it's own install script and everything to properly setup a server. In addition, supports arm64 and amd64 cpu.
+
+
+
+## Using Polygon
+There are four important tools when it comes to using Polygon. All four tools uses json.
+* Record
+* Retrieve
+* Search
+* Append
+
+### Record
+Record goes to a certain area and simply records it onto the json.
+```py
+    {
+        'password': 'password_of_database', 
+        'dbname': 'name_of_database',
+        'location' :'location_in_json',
+        'action' : 'record',
+        'value':'value you want to record'
+    }
+```
+
+Example.
+```py
+    {
+        'password': 'Secret_Password', 
+        'dbname': 'CatoDB',
+        'location' :'rows.0.age',
+        'action' : 'record',
+        'value':'5' # -> This would be recognized as integer 5. For string, put value as "5" .
+    }
+```
+
+### Retrieve
+Where record places the value, retrieve can get the value. 
+```py
+    {
+        'password': 'password_of_database', 
+        'dbname': 'name_of_database',
+        'location' :'location_in_json',
+        'action' : 'retrieve'
+    }
+```
+
+Example.
+```py
+    {
+        'password': 'Secret_Password', 
+        'dbname': 'CatoDB',
+        'location' :'rows.0.name',
+        'action' : 'retrieve'
+    }
+```
+
+### Search
+This tools is made for lists. Retrieve/record is made for certain points while search is made for finding a certain area in a list. 
+```py
+    {
+        'password': 'password_of_database', 
+        'dbname': 'name_of_database',
+        'location' :'location_in_json', # <- Location that you are searching through
+        'action' : 'search',
+        'value':'variable:value' # <- Look at example for more details
+    }
+```
+
+Ex. (Both Json and Code will be used)
+Json Database
+```json
+{
+	"rows": [
+		{
+			"age": 5,
+			"name": "A"
+		},
+		{
+			"age": 20,
+			"name": "B"
+		},
+		{
+			"age": 30,
+			"name": "C"
+		},
+		{
+			"age": 40,
+			"name": "D"
+		}
+
+}
+```
+
+```py
+    { # Websocket input
+        'password': 'Better_Password', 
+        'dbname': 'CatoDB',
+        'location' :'rows', #The area we are searching in is rows
+        'action' : 'search',
+        'value':'age:30' 
+    }
+# Take Note of Value. There are two parts to this. One part is the certain variable we are looking in while the 2nd part is the value of it.
+# If you wanted to search through name then it would be: 'value':'name:"D"'
+```
+
+### Append
+Similar to record but for lists. 
+
+```py
+    {
+        'password': 'password_of_database', 
+        'dbname': 'name_of_database',
+        'location' :'location_in_json', #preferable lists.
+        'action' : 'append',
+        'value':'input'
+    }
+```
+
+Example.
+```py
+    {
+        'password': 'Better_Password', 
+        'dbname': 'CatoDB',
+        'location' :'rows',
+        'action' : 'append',
+        'value':'{"age": 40,"name": "D"}'
+    }
+#Take note of value. It allows you to put everything instead one at a time. 
+```
