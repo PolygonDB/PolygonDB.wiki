@@ -54,6 +54,8 @@ func makePolygon() {
 }
 ```
 
+
+
 If we were to run this command:
 ```
 Enter your name: Mike
@@ -75,5 +77,39 @@ The database will update:
             "age": 21
         }
     ]
+}
+```
+
+## Example 2
+This one uses retrieve and search
+```go
+package main
+
+import (
+	"fmt"
+
+	Polygon "github.com/JewishLewish/PolygonDB"
+)
+
+func main() {
+
+	//Polygon.Get("name_of_database") will fetch you the database and give you a Polygon Object
+	TestDatabase, _ := Polygon.Get("test2")
+
+	//Now let's say I need to get some data. We can use retrieve and search to get our data back
+	x := TestDatabase.Retrieve("Users.0.age")
+	fmt.Print(x) //18
+
+	fmt.Print("\n\n")
+
+	y := TestDatabase.Search("Users", []byte(`age:21`))
+	if y != nil {
+		//fmt.Print(y)
+		//map[Index:1 Value:map[age:21 name:Mitch]]
+		fmt.Print(y["Index"], "\n")
+		fmt.Print(y["Value"])
+	}
+
+	//if the search function fails to find anything, it returns as a nil.
 }
 ```
