@@ -1,5 +1,6 @@
 ## Using it in Go Lang
 To use Polygon in the Go Code, make sure you first: ``go get "github.com/JewishLewish/PolygonDB"``
+The advantage of using it like a package overall than a standalone executable is that it makes the process much faster without using websockets.
 
 ## Examples
 ```go
