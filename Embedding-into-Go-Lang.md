@@ -52,3 +52,27 @@ func makePolygon() {
 	_ = Polygon.Create("test2", "test")
 }
 ```
+
+If we were to run this command:
+```
+Enter your name: Mike
+What is your age: 18
+Enter your name: Mitch
+What is your age: 21
+```
+The database will update:
+```json
+{
+    "Example": "Hello world",
+    "Users": [
+        {
+            "age": 18,
+            "name": "Mike"
+        },
+        {
+            "name": "Mitch",
+            "age": 21
+        }
+    ]
+}
+```
