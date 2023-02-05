@@ -23,6 +23,13 @@ func main() {
 	//Polygon.Get("name_of_database") will fetch you the database and give you a Polygon Object
 	TestDatabase, _ := Polygon.Get("test2")
 
+	TestDatabase.Record("Company_Data", []byte(
+		`{
+			"Company_Name":"Mark Inc.", 
+			"Company_Date_of_Creation": 1999,
+			"Company_Employees":["Markipliar", "JewishLewish", "Linus_Tech_Tips"]
+		}`))
+
 	//Now let's make code where I ask you for your name and your responses will be placed on the database.
 	reader := bufio.NewReader(os.Stdin)
 
@@ -52,6 +59,7 @@ func makePolygon() {
 	//This will create a database for you
 	_ = Polygon.Create("test2", "test")
 }
+
 ```
 
 
@@ -76,7 +84,16 @@ The database will update:
             "name": "Mitch",
             "age": 21
         }
-    ]
+    ],
+    "Company_Data": {
+        "Company_Name": "Mark Inc.",
+        "Company_Date_of_Creation": 1999,
+        "Company_Employees": [
+            "Markipliar",
+            "JewishLewish",
+            "Linus_Tech_Tips"
+        ]
+    }
 }
 ```
 
