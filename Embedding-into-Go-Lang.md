@@ -119,6 +119,7 @@ func main() {
 
 	fmt.Print("\n\n")
 
+        //Now let's say there is data of a certain user but there are so much users in our database. Search can help speed this process.
 	y := TestDatabase.Search("Users", []byte(`age:21`))
 	if y != nil {
 		//fmt.Print(y)
