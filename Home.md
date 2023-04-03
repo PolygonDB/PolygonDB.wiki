@@ -51,12 +51,13 @@ Record goes to a certain area and simply records it onto the json.
 
 Example.
 ```py
+#Record the integer 5 
     {
         'password': 'Secret_Password', 
         'dbname': 'CatoDB',
         'location' :'rows.0.age',
         'action' : 'record',
-        'value':'5' # -> This would be recognized as integer 5. For string, put value as "5" .
+        'value': 5
     }
 ```
 
@@ -73,6 +74,7 @@ Where record places the value, retrieve can get the value.
 
 Example.
 ```py
+#This goes into the rows (which is an array) and gets the first data and gets name (which is object)
     {
         'password': 'Secret_Password', 
         'dbname': 'CatoDB',
@@ -150,7 +152,7 @@ Example.
         'dbname': 'CatoDB',
         'location' :'rows',
         'action' : 'append',
-        'value':'{"age": 40,"name": "D"}'
+        'value':{"age": 40,"name": "D"}
     }
 #Take note of value. It allows you to put everything instead one at a time. 
 ```
@@ -163,6 +165,12 @@ Polygon has a built-in terminal that helps make things easier.
 help                                            This displays all the possible executable lines for Polygon
 create_database (name) (password)               This will create a database for you with name and password
 setup                                           Creates settings.json for you
+resync (name)                                   Re-syncs a database. For Manual Editing of a database
+encrypt (name)                                  Encrypts a database
+decrypt (name)                                  Decrypts a database
+chpassword (name)                               Change password to a database
+lock (passcode)                                 Locks the Terminal and Clears Screen
+unlock (passcode)                               Unlocks Terminal
 ========================
 ```
 It helps make certain tasks easier. 
